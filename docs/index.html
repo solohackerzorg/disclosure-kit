@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disclosure Kit: Find it. Prove it. Report it properly.</title>
+<meta name="description" content="Local-first vulnerability disclosure workspace. Turn a confirmed bug into a triage-ready Bugcrowd, HackerOne, NASA VDP and MSRC report. Evidence stays on your device.">
+<link rel="icon" href="logo.svg"><link rel="canonical" href="https://solohackerzorg.github.io/disclosure-kit/">
+<meta name="robots" content="index,follow"><meta name="keywords" content="Bugcrowd report template,HackerOne report template,NASA VDP report,MSRC report,CVSS calculator,vulnerability disclosure,bug bounty report generator">
+<meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Disclosure Kit","applicationCategory":"SecurityApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Muhammad Naseer"},"description":"Local-first vulnerability disclosure workspace for Bugcrowd, HackerOne, NASA VDP and MSRC reports."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I write a good Bugcrowd report?","acceptedAnswer":{"@type":"Answer","text":"State the exact target, VRT category, prerequisites, numbered reproduction steps, control versus bypass proof, demonstrated impact, evidence and remediation."}},{"@type":"Question","name":"Does Disclosure Kit upload my evidence?","acceptedAnswer":{"@type":"Answer","text":"No. Findings and screenshots stay in your browser. You export and submit manually."}},{"@type":"Question","name":"Does it guarantee a bounty or NASA letter?","acceptedAnswer":{"@type":"Answer","text":"No. It improves report quality. Platforms decide acceptance, severity, bounty and recognition."}}]}</script><meta property="og:title" content="Disclosure Kit"><meta property="og:description" content="Find it. Prove it. Report it properly. Local-first disclosure workspace for security researchers."><meta property="og:image" content="social-preview.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="grain"></div><div class="glow" id="glow"></div>
+<header><a class="brand" href="#"><img src="logo.svg" alt="">Disclosure Kit</a>
+<nav><a href="#workspace">Workspace</a><a href="#templates">Templates</a><a href="#exports">Exports</a><a href="https://github.com/solohackerzorg/disclosure-kit">GitHub</a></nav>
+<button id="theme" class="ghost">Paper theme</button></header>
+<main>
+<section class="hero reveal">
+<p class="kicker">Local-first. No account. No auto-submit.</p>
+<h1>Find it. Prove it.<br><span class="scribble">Report it properly.<svg viewBox="0 0 300 18" preserveAspectRatio="none"><path d="M3 13 C70 4 150 16 297 7"/></svg></span></h1>
+<p class="lede">I kept rewriting the same finding for every platform, and triagers kept asking for the one detail I forgot. So this writes it once, properly. Your evidence stays on your device, the proof gets checked, secrets get flagged, and the export matches Bugcrowd, HackerOne, NASA VDP, MSRC, Intigriti, YesWeHack or plain email.</p>
+<div class="cta"><a class="btn magnet" href="#workspace">Open the workspace</a><button class="btn alt magnet" id="loadSample">Load sample IDOR</button></div>
+<div class="notes"><div class="note tilt-l">control vs bypass<br><b>proof, not adjectives</b></div><div class="note tilt-r">readiness score<br><b id="heroScore">92 / 100</b></div><div class="note tilt-l2">evidence<br><b>stays local</b></div></div>
+</section><div class="marquee" aria-hidden="true"><div>Bugcrowd · HackerOne · NASA VDP · MSRC · Intigriti · YesWeHack · CVSS 3.1 · CVSS 4.0 · VRT · Redaction ·&nbsp;</div><div>Bugcrowd · HackerOne · NASA VDP · MSRC · Intigriti · YesWeHack · CVSS 3.1 · CVSS 4.0 · VRT · Redaction ·&nbsp;</div></div>
+<section id="workspace" class="panel reveal">
+<div class="panel-head"><h2>Finding workspace</h2><span id="autosave">Saved locally</span></div>
+<div class="grid">
+<form id="findingForm">
+<label>Title<input name="title"></label>
+<div class="row"><label>Program<input name="program"></label><label>Platform<select name="platform"><option>Bugcrowd</option><option>HackerOne</option><option>NASA</option><option>MSRC</option><option>Intigriti</option><option>YesWeHack</option><option>Email</option></select></label></div>
+<div class="row"><label>Asset<input name="asset"></label><label>URL<input name="url"></label></div>
+<div class="row"><label>Template<select name="template" id="templateSelect"></select></label><label>Status<select name="status"><option>candidate</option><option>confirmed</option><option>ready</option><option>submitted</option><option>triaged</option><option>accepted</option><option>duplicate</option><option>fixed</option><option>closed</option></select></label></div>
+<p class="warn" id="templateWarn"></p>
+<label>Summary<textarea name="summary" rows="3"></textarea></label>
+<label>Prerequisites<textarea name="prereq" rows="2"></textarea></label>
+<label>Steps to reproduce<textarea name="steps" rows="5"></textarea></label>
+<div class="row"><label>Control proof<textarea name="control" rows="3"></textarea></label><label>Bypass proof<textarea name="bypass" rows="3"></textarea></label></div>
+<label>Impact<textarea name="impact" rows="3"></textarea></label>
+<label>Root cause<textarea name="root" rows="2"></textarea></label>
+<label>Remediation<textarea name="fix" rows="2"></textarea></label>
+<div class="row"><label>CVSS 3.1 vector<input name="cvss31"></label><label>CVSS 4.0 vector<input name="cvss40"></label></div>
+<label>Evidence list<textarea name="evidence" rows="2" placeholder="redacted-screenshot.png, request-response.txt"></textarea></label>
+<div class="row"><label>Scope record<textarea name="scope" rows="2"></textarea></label><label>Duplicate check<textarea name="duplicate" rows="2"></textarea></label></div>
+<label>Timeline<textarea name="timeline" rows="2"></textarea></label>
+<label>Private notes, never exported<textarea name="private" rows="2"></textarea></label>
+</form>
+<aside>
+<div class="score-card"><div class="ring" id="ring"><span id="score">0</span></div><div><h3>Report readiness</h3><p id="scoreText"></p><ul id="missing"></ul></div></div>
+<div class="card"><h3>Severity</h3><p id="severity"></p><p class="muted" id="macro"></p></div>
+<div class="card"><h3>Redaction gate</h3><p id="secrets"></p><button class="btn small" id="redactBtn">Redact all fields</button></div>
+<div class="card"><h3>Evidence desk</h3><input type="file" id="evidenceFile" accept="image/*"><canvas id="canvas" width="640" height="360"></canvas><div class="row"><button class="btn small" id="blurBtn">Blur centre</button><button class="btn small alt" id="downloadEvidence">Download redacted PNG</button></div><p class="muted">Screenshot stays in your browser. Blur before you attach it anywhere.</p></div>
+</aside></div>
+</section>
+
+<section id="exports" class="panel reveal"><div class="panel-head"><h2>Export centre</h2><span>Private notes are excluded</span></div>
+<div class="tabs" id="tabs"></div>
+<textarea id="exportOut" rows="18" readonly></textarea>
+<div class="cta"><button class="btn magnet" id="copyExport">Copy export</button><button class="btn alt" id="downloadMd">Download Markdown</button><button class="btn alt" id="downloadJson">Download JSON</button><button class="btn alt" id="printPdf">Print / PDF</button></div>
+</section>
+
+<section id="templates" class="reveal"><h2>Templates with honest warnings</h2><p class="lede">Every template tells you what not to report. That is deliberate. Weak reports waste your time and the triager time.</p><div class="cards" id="templateCards"></div></section>
+
+<section class="panel reveal"><h2>How it works</h2><ol class="steps"><li><b>Confirm it.</b> Control versus bypass, with your own accounts.</li><li><b>Write it once.</b> Guided sections, readiness checks, redaction gate.</li><li><b>Export it right.</b> Platform format, VRT, CWE, CVSS, evidence list.</li><li><b>Submit it yourself.</b> Disclosure Kit never auto-submits and never promises acceptance, bounty or a letter.</li></ol></section>
+<section class="panel reveal"><h2>Questions researchers actually ask</h2><h3>How do I write a good Bugcrowd report?</h3><p>Exact target, VRT, prerequisites, numbered steps, control versus bypass proof, real impact, redacted evidence, and a fix that makes sense. Disclosure Kit checks each one before export.</p><h3>Does it upload my evidence?</h3><p>No. Findings and screenshots stay in your browser. Nothing is auto-submitted, ever.</p><h3>Will this get me a bounty or a NASA letter?</h3><p>Nobody honest can promise that. A clear, reproducible, in-scope report just gives your bug its best chance.</p></section></main>
+<footer>Disclosure Kit by Muhammad Naseer. MIT licensed. Authorized testing only. <a href="https://github.com/solohackerzorg/disclosure-kit">Source on GitHub</a></footer>
+<script type="module" src="app.js"></script></body></html>

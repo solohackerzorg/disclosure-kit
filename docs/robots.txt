@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://solohackerzorg.github.io/disclosure-kit/sitemap.xml
